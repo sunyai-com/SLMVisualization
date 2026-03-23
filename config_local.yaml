@@ -1,0 +1,21 @@
+# config.yaml - Configuration for DS-STAR visualization pipeline
+# run_id: auto-generated (timestamp + UUID) if not specified
+# run_id: "visualization_experiment"  # Commented out to allow unique IDs per run
+
+# Model provider configuration: maps each agent to "provider:model_name"
+model_provider:
+  Analyzer: ollama:gemma3:4b
+  Planner: ollama:gemma3:4b
+  Coder: ollama:qwen2.5-coder:3b
+  Verifier: ollama:qwen3-vl:8b
+  Router: ollama:gemma3:4b
+  Debugger: ollama:qwen2.5-coder:3b
+  Finalyzer: ollama:gemma3:4b
+
+# Pipeline settings
+interactive: false
+max_refinement_rounds: 5
+preserve_artifacts: true
+prompt_file: "prompt.yaml"
+mode: "visualization"
+lang: "en"

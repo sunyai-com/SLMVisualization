@@ -1,0 +1,21 @@
+# config.yaml - Configuration for DS-STAR visualization pipeline
+run_id: "visualization_experiment"
+
+# Model provider configuration: maps each agent to "provider:model_name"
+# Configuration B: Local models (all ollama)
+model_provider:
+  Analyzer: gpt-5.4-nano
+  Planner: gpt-5.4-mini
+  Coder: gpt-5.1-codex-mini
+  Verifier: gemini-3.1-flash-lite-preview
+  Router: gpt-5.4-nano
+  Debugger: gpt-5.1-codex-mini
+  Finalyzer: gpt-5.4-nano
+
+# Pipeline settings
+interactive: false
+max_refinement_rounds: 6
+preserve_artifacts: true
+prompt_file: "prompt.yaml"
+mode: "visualization"
+lang: "en"
